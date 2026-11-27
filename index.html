@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🌸 나만의 오마모리 만들기 수요조사</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Zen Maru Gothic (둥글둥글 일본어) & Jua (귀여운 포인트 한국어) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- 눈누 CDN: 나눔스퀘어라운드 (둥글둥글하고 가독성 좋은 본문 폰트) -->
+  <style>
+    @font-face {
+      font-family: 'NanumSquareRound';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRound.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'NanumSquareRound';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRoundB.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'NanumSquareRound';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRoundEB.woff') format('woff');
+      font-weight: 800;
+      font-style: normal;
+    }
+
+    :root {
+      --sakura-bg-top: #FFF5F7;
+      --sakura-bg-bottom: #FCE7F3;
+      --sakura-card: #FFFFFF;
+      --sakura-border: #FBCFE8;
+      --sakura-pink: #EC4899;
+      --sakura-rose: #F43F5E;
+      --sakura-plum: #4A2535;
+      --sakura-soft: #FDF2F8;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'NanumSquareRound', 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(165deg, var(--sakura-bg-top) 0%, #FFEBF1 50%, var(--sakura-bg-bottom) 100%);
+      color: var(--sakura-plum);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-cute {
+      font-family: 'Jua', 'NanumSquareRound', sans-serif;
+    }
+
+    .font-jp-round {
+      font-family: 'Zen Maru Gothic', 'NanumSquareRound', sans-serif;
+    }
+
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.14em;
+    }
+
+    /* 벚꽃 파스텔 입체 카드 */
+    .sakura-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #FBCFE8;
+      box-shadow:
+        0 14px 32px -8px rgba(236, 72, 153, 0.14),
+        0 4px 12px -2px rgba(244, 63, 94, 0.06);
+    }
+
+    .sakura-soft-box {
+      background-color: #FFF5F8;
+      border: 1.5px solid #FCE7F3;
+    }
+
+    /* 메인 체리블로썸 버튼 */
+    .sakura-btn-primary {
+      background: linear-gradient(135deg, #F472B6 0%, #EC4899 55%, #F43F5E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -4px rgba(236, 72, 153, 0.42);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sakura-btn-primary:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .sakura-btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .sakura-btn-secondary {
+      background: #FFF0F5;
+      color: #BE185D;
+      border: 1.5px solid #FBCFE8;
+      transition: all 0.2s ease;
+    }
+    .sakura-btn-secondary:hover {
+      background: #FCE7F3;
+    }
+    .sakura-btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* 카드뉴스 슬라이드 전환 애니메이션 */
+    @keyframes cardSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes cardSlideBack {
+      from {
+        opacity: 0;
+        transform: translateX(-18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .animate-slide-next {
+      animation: cardSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-slide-prev {
+      animation: cardSlideBack 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 은은한 배경 벚꽃 꽃잎 부유 애니메이션 */
+    @keyframes petalFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(12deg);
+      }
+    }
+
+    .petal-deco {
+      animation: petalFloat 5.5s ease-in-out infinite;
+    }
+
+    /* 선택 카드 강조 */
+    .selectable-card {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .selectable-card.is-selected {
+      border-color: #EC4899;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F8 100%);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.24), 0 10px 20px -6px rgba(236, 72, 153, 0.22);
+    }
+
+    /* 스크롤바 숨김/커스텀 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- 배경 은은한 벚꽃 장식 (터치 방해 없음) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="petal-deco absolute top-6 left-4 text-2xl opacity-35">🌸</div>
+    <div class="petal-deco absolute top-24 right-6 text-xl opacity-30" style="animation-delay: 1.5s;">🌸</div>
+    <div class="petal-deco absolute bottom-28 left-6 text-xl opacity-25" style="animation-delay: 2.8s;">🌸</div>
+    <div class="petal-deco absolute bottom-16 right-5 text-2xl opacity-30" style="animation-delay: 0.9s;">🌸</div>
+  </div>
+
+  <!-- ==================== 학생용 모바일 카드뉴스 위자드 뷰 ==================== -->
+  <div id="student-wrapper" class="relative z-10 max-w-lg mx-auto px-4 pt-4 pb-28 sm:pt-6">
+
+    <!-- 상단 미니 헤더 -->
+    <header class="flex items-center justify-between mb-3.5">
+      <div class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-2xl bg-white border-2 border-pink-200 flex items-center justify-center text-lg shadow-sm shrink-0">🌸</span>
+        <div>
+          <span class="block text-[11px] font-extrabold text-pink-500 leading-none">2026 일본어 문화체험</span>
+          <h1 class="font-cute text-base sm:text-lg text-[#4A2535] tracking-tight mt-0.5">🌸 일본어 수업 · 나만의 오마모리 만들기 🌸</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- 상단 카드뉴스 진행 바 (1/4 ~ 4/4) -->
+    <div id="wizard-progress-box" class="sakura-card rounded-3xl px-4 py-3 mb-4">
+      <div class="flex items-center justify-between text-xs font-extrabold mb-2">
+        <span id="step-badge-text" class="text-pink-600">STEP 1 / 4 · 인적사항 입력</span>
+        <span id="step-fraction-text" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[11px]">1 / 4</span>
+      </div>
+      <!-- 4칸 카드뉴스 스토리 바 -->
+      <div class="grid grid-cols-4 gap-1.5">
+        <div id="prog-bar-1" class="h-2 rounded-full bg-pink-500 transition-all duration-300"></div>
+        <div id="prog-bar-2" class="h-2 rounded-full bg-pink-100 transition-all duration-300"></div>
+        <div id="prog-bar-3" class="h-2 rounded-full bg-pink-100 transition-all duration-300"></div>
+        <div id="prog-bar-4" class="h-2 rounded-full bg-pink-100 transition-all duration-300"></div>
+      </div>
+    </div>
+
+    <!-- ★ 2단계(천 도안 선택)부터 나타나는 실시간 오마모리 미리보기 카드 (1단계에서는 숨김) -->
+    <div id="live-preview-banner" class="hidden sakura-card rounded-3xl p-3.5 mb-4 transition-all duration-300">
+      <div class="flex items-center gap-3.5">
+        <!-- 좌측 미니 입체 부적 시뮬레이션 -->
+        <div class="shrink-0 flex flex-col items-center justify-center bg-pink-50/90 border border-pink-200 rounded-2xl px-3 py-2">
+          <!-- 매듭 고리 -->
+          <div class="w-6 h-2 border-2 border-amber-400 rounded-t-full -mb-0.5"></div>
+          <div class="w-3 h-1.5 bg-rose-400 rounded-sm border border-amber-400 z-10"></div>
+          <!-- 부적 주머니 -->
+          <div class="relative w-16 h-24 rounded-b-xl rounded-t-md border-2 border-amber-400 shadow-md overflow-hidden flex items-center justify-center bg-pink-200"
+               style="clip-path: polygon(16% 0%, 84% 0%, 100% 18%, 100% 100%, 0% 100%, 0% 18%);">
+            <img id="preview-pouch-img" src="" alt="선택 천 미리보기" class="absolute inset-0 w-full h-full object-cover hidden">
+            <div class="relative z-10 bg-white/95 border border-amber-400 px-1.5 py-1.5 rounded shadow-sm flex items-center justify-center min-h-[54px]">
+              <span id="preview-pouch-kanji" class="font-jp-round font-black text-[#4A2535] text-[10px] writing-vertical leading-none">
+                御守
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 실시간 선택 요약 -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 mb-1">
+            <span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[10px] font-extrabold">실시간 미리보기</span>
+            <span id="preview-student-tag" class="text-[11px] font-bold text-pink-900/70 truncate"></span>
+          </div>
+          <p id="preview-fabric-label" class="text-xs sm:text-sm font-extrabold text-[#4A2535] truncate">
+            천 도안: 아직 선택 전이에요
+          </p>
+          <p id="preview-phrase-label" class="text-xs font-bold text-pink-600 truncate mt-0.5">
+            소원 문구: 다음 단계에서 골라요
+          </p>
+          <p class="text-[10px] text-pink-900/50 mt-1">
+            천과 문구를 고르면 왼쪽 부적 모양이 바로 바뀌어요!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== STEP 1: 인적사항 입력 카드 (미리보기 없음) ==================== -->
+    <section id="wizard-step-1" class="sakura-card rounded-[32px] p-5 sm:p-6 animate-slide-next">
+      <div class="text-center mb-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold mb-2">
+          카드 1 / 4
+        </span>
+        <h2 class="font-cute text-2xl text-[#4A2535]">반가워요! 누구의 부적인가요?</h2>
+        <p class="text-xs sm:text-sm text-pink-900/65 mt-1">
+          수업 시간에 내 오마모리를 잘 받을 수 있도록<br>반, 번호, 이름을 정확히 입력해 주세요 🌸
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        <!-- 반 선택 (1반 ~ 6반) -->
+        <div>
+          <label class="block text-xs font-extrabold text-[#4A2535] mb-2">
+            1. 반 선택 <span class="text-rose-500">*</span>
+          </label>
+          <div class="grid grid-cols-3 gap-2.5" id="class-btn-group">
+            <button type="button" onclick="selectClass('1')" data-class="1" class="class-pill py-3 rounded-2xl sakura-soft-box text-sm font-extrabold text-[#4A2535] transition active:scale-95">1반</button>
+            <button type="button" onclick="selectClass('2')" data-class="2" class="class-pill py-3 rounded-2xl sakura-soft-box text-sm font-extrabold text-[#4A2535] transition active:scale-95">2반</button>
+            <button type="button" onclick="selectClass('3')" data-class="3" class="class-pill py-3 rounded-2xl sakura-soft-box text-sm font-extrabold text-[#4A2535] transition active:scale-95">3반</button>
+            <button type="button" onclick="selectClass('4')" data-class="4" class="class-pill py-3 rounded-2xl sakura-soft-box text-sm font-extrabold text-[#4A2535] transition active:scale-95">4반</button>
+            <button type="button" onclick="selectClass('5')" data-class="5" class="class-pill py-3 rounded-2xl sakura-soft-box text-sm font-extrabold text-[#4A2535] transition active:scale-95">5반</button>
+            <button type="button" onclick="selectClass('6')" data-class="6" class="class-pill py-3 rounded-2xl sakura-soft-box text-sm font-extrabold text-[#4A2535] transition active:scale-95">6반</button>
+          </div>
+        </div>
+
+        <!-- 번호 & 이름 입력 -->
+        <div class="grid grid-cols-5 gap-3">
+          <div class="col-span-2">
+            <label for="input-number" class="block text-xs font-extrabold text-[#4A2535] mb-2">
+              2. 번호 <span class="text-rose-500">*</span>
+            </label>
+            <input type="number" id="input-number" inputmode="numeric" min="1" max="45" placeholder="예: 12"
+              class="w-full px-3.5 py-3 rounded-2xl sakura-soft-box text-base font-extrabold text-center text-[#4A2535] placeholder-pink-300 focus:outline-none focus:border-pink-500 focus:bg-white transition">
+          </div>
+
+          <div class="col-span-3">
+            <label for="input-name" class="block text-xs font-extrabold text-[#4A2535] mb-2">
+              3. 이름 <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="input-name" maxlength="20" placeholder="예: 김민준"
+              class="w-full px-4 py-3 rounded-2xl sakura-soft-box text-base font-extrabold text-[#4A2535] placeholder-pink-300 focus:outline-none focus:border-pink-500 focus:bg-white transition">
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-pink-50/80 border border-pink-100 p-3 text-center">
+          <p class="text-[11px] text-pink-800/80 font-bold">
+            💡 잘못 제출했더라도 같은 반·번호·이름으로 다시 제출하면 수정돼요!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: 오마모리 천 도안 선택 카드 ==================== -->
+    <section id="wizard-step-2" class="hidden sakura-card rounded-[32px] p-5 sm:p-6">
+      <div class="mb-4">
+        <div class="flex items-center justify-between">
+          <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold">
+            카드 2 / 4
+          </span>
+          <span class="text-[11px] font-bold text-pink-500">돋보기로 원본 확대 가능 🔍</span>
+        </div>
+        <h2 class="font-cute text-xl sm:text-2xl text-[#4A2535] mt-2">오마모리 천 도안을 골라주세요</h2>
+        <p class="text-xs text-pink-900/65 mt-0.5">마음에 드는 비단 천 1가지를 터치해 주세요.</p>
+      </div>
+
+      <!-- 7종 천 도안 카드 그리드 (모바일 2열 최적화) -->
+      <div id="fabric-grid" class="grid grid-cols-2 gap-3">
+        <!-- JS로 7종 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: 오마모리 소원 문구 선택 카드 (27종) ==================== -->
+    <section id="wizard-step-3" class="hidden sakura-card rounded-[32px] p-5 sm:p-6">
+      <div class="mb-3.5">
+        <div class="flex items-center justify-between">
+          <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold">
+            카드 3 / 4
+          </span>
+          <span id="phrase-count-pill" class="text-[11px] font-extrabold text-pink-600">27종</span>
+        </div>
+        <h2 class="font-cute text-xl sm:text-2xl text-[#4A2535] mt-2">부적에 담을 소원 문구 선택</h2>
+        <p class="text-xs text-pink-900/65 mt-0.5">분야를 고르거나 검색해서 원하는 문구 1개를 선택하세요.</p>
+      </div>
+
+      <!-- 문구 검색 인풋 -->
+      <div class="relative mb-3">
+        <input type="text" id="phrase-search-input" placeholder="소원 검색 (예: 합격, 연애, 건강, 행운)"
+          class="w-full pl-9 pr-8 py-2.5 rounded-full sakura-soft-box text-xs sm:text-sm font-bold text-[#4A2535] placeholder-pink-300 focus:outline-none focus:border-pink-500 focus:bg-white">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs">🔍</span>
+        <button type="button" id="phrase-search-clear" onclick="clearPhraseSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-pink-400 hover:text-pink-600">✕</button>
+      </div>
+
+      <!-- 7개 카테고리 한눈에 보기 줄바꿈 알약 탭 -->
+      <div id="category-pill-bar" class="flex flex-wrap items-center gap-1.5 pb-2.5 mb-2">
+        <!-- JS 렌더링 -->
+      </div>
+
+      <!-- 27종 문구 리스트 (모바일 터치 최적화 스크롤 영역) -->
+      <div id="phrase-list-container" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-0.5">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ==================== STEP 4: 최종 확인 및 제출하기 카드 ==================== -->
+    <section id="wizard-step-4" class="hidden sakura-card rounded-[32px] p-5 sm:p-6">
+      <div class="text-center mb-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold mb-2">
+          카드 4 / 4
+        </span>
+        <h2 class="font-cute text-2xl text-[#4A2535]">선택 내용을 확인해 주세요!</h2>
+        <p class="text-xs text-pink-900/65 mt-0.5">아래 내용대로 오마모리 재료가 준비됩니다 🌸</p>
+      </div>
+
+      <!-- 대형 완성 예상 오마모리 미리보기 -->
+      <div class="flex flex-col items-center justify-center bg-gradient-to-b from-pink-50 to-white border-2 border-pink-200 rounded-3xl py-4 px-3 mb-4 shadow-inner">
+        <div class="w-8 h-2.5 border-2 border-amber-400 rounded-t-full -mb-0.5"></div>
+        <div class="w-4 h-2 bg-rose-400 rounded-sm border border-amber-400 z-10"></div>
+        <div class="relative w-24 h-36 rounded-b-2xl rounded-t-lg border-2 border-amber-400 shadow-lg overflow-hidden flex items-center justify-center bg-pink-200"
+             style="clip-path: polygon(16% 0%, 84% 0%, 100% 18%, 100% 100%, 0% 100%, 0% 18%);">
+          <img id="final-pouch-large-img" src="" alt="완성 예상 부적" class="absolute inset-0 w-full h-full object-cover hidden">
+          <div class="relative z-10 bg-white/95 border border-amber-400 px-2 py-2 rounded-md shadow flex items-center justify-center min-h-[82px]">
+            <span id="final-pouch-large-kanji" class="font-jp-round font-black text-[#4A2535] text-sm writing-vertical leading-none">
+              御守
+            </span>
+          </div>
+        </div>
+        <span class="mt-2 text-[11px] font-extrabold text-pink-600">✨ 완성 예상 오마모리 ✨</span>
+      </div>
+
+      <!-- 최종 요약 카드 -->
+      <div class="rounded-3xl sakura-soft-box p-4 space-y-3.5">
+        <!-- 학생 정보 -->
+        <div class="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-pink-100">
+          <span class="text-xs font-extrabold text-pink-500">제출 학생</span>
+          <span id="final-student-text" class="text-sm font-extrabold text-[#4A2535]"></span>
+        </div>
+
+        <!-- 선택한 천 도안 -->
+        <div class="bg-white p-3.5 rounded-2xl border border-pink-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-pink-500">선택한 천 도안</span>
+            <button type="button" onclick="goToStep(2, 'prev')" class="text-[11px] font-extrabold text-pink-600 underline">변경하기</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <img id="final-fabric-img" src="" alt="선택 천 도안" class="w-16 h-16 rounded-2xl object-cover border border-pink-200 shrink-0 hidden">
+            <div id="final-fabric-empty" class="w-16 h-16 rounded-2xl bg-pink-50 border border-pink-200 flex items-center justify-center text-[10px] text-pink-400 font-bold text-center shrink-0">
+              사진<br>대기중
+            </div>
+            <div class="min-w-0">
+              <p id="final-fabric-name" class="text-sm font-extrabold text-[#4A2535]"></p>
+              <p id="final-fabric-desc" class="text-xs text-pink-900/65 mt-0.5 line-clamp-2"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 선택한 문구 -->
+        <div class="bg-white p-3.5 rounded-2xl border border-pink-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-pink-500">선택한 소원 문구</span>
+            <button type="button" onclick="goToStep(3, 'prev')" class="text-[11px] font-extrabold text-pink-600 underline">변경하기</button>
+          </div>
+          <div class="text-center py-2 px-3 rounded-2xl bg-pink-50/70 border border-pink-100">
+            <span id="final-phrase-cat" class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-pink-600 border border-pink-200 mb-1"></span>
+            <p id="final-phrase-jp" class="font-jp-round text-2xl font-black text-[#4A2535]"></p>
+            <p id="final-phrase-reading" class="text-xs font-bold text-pink-900/60 mt-0.5"></p>
+            <p id="final-phrase-desc" class="text-xs font-extrabold text-pink-600 mt-1"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 5: 제출 완료 감사 카드 ==================== -->
+    <section id="wizard-step-done" class="hidden sakura-card rounded-[32px] p-6 text-center animate-slide-next">
+      <div class="w-16 h-16 rounded-full bg-pink-100 border-2 border-pink-300 mx-auto flex items-center justify-center text-3xl mb-3 shadow-inner">
+        🌸
+      </div>
+      <h2 class="font-cute text-2xl text-[#4A2535]">수요조사 제출 완료!</h2>
+      <p id="done-subtitle" class="text-xs sm:text-sm text-pink-900/70 mt-1 mb-5">
+        소중한 선택이 선생님께 안전하게 전달되었어요.
+      </p>
+
+      <div class="rounded-3xl sakura-soft-box p-4 text-left space-y-2.5 mb-5">
+        <div class="flex justify-between text-xs">
+          <span class="font-bold text-pink-500">학번 · 이름</span>
+          <span id="done-student" class="font-extrabold text-[#4A2535]"></span>
+        </div>
+        <div class="flex justify-between text-xs">
+          <span class="font-bold text-pink-500">천 도안</span>
+          <span id="done-fabric" class="font-extrabold text-[#4A2535]"></span>
+        </div>
+        <div class="flex justify-between text-xs">
+          <span class="font-bold text-pink-500">소원 문구</span>
+          <span id="done-phrase" class="font-extrabold text-pink-600"></span>
+        </div>
+      </div>
+
+      <button type="button" onclick="resetWizardToStart()"
+        class="sakura-btn-secondary w-full py-3.5 rounded-full text-sm font-extrabold">
+        처음으로 돌아가기 (수정/추가 제출)
+      </button>
+    </section>
+
+    <!-- ==================== 모바일 하단 고정 카드뉴스 내비게이션 바 ==================== -->
+    <div id="wizard-bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 bg-white/90 backdrop-blur-md border-t border-pink-200 px-4 py-3">
+      <div class="max-w-lg mx-auto flex items-center gap-2.5">
+        <button type="button" id="btn-prev-step" onclick="handlePrevStep()"
+          class="hidden sakura-btn-secondary px-5 py-3.5 rounded-full text-sm font-extrabold shrink-0">
+          ← 이전
+        </button>
+        <button type="button" id="btn-next-step" onclick="handleNextStep()"
+          class="sakura-btn-primary flex-1 py-3.5 rounded-full text-sm sm:text-base font-extrabold flex items-center justify-center gap-1.5">
+          <span id="btn-next-label">다음: 천 도안 고르기</span>
+          <span>🌸</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 교사 전용 숨김 관리자 대시보드 (?admin=1234 접속 시에만 표시) ==================== -->
+  <div id="admin-wrapper" class="hidden relative z-10 max-w-4xl mx-auto px-4 pt-5 pb-24 sm:pt-8">
+    <!-- 관리자 상단 헤더 -->
+    <header class="sakura-card rounded-[30px] p-5 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-11 h-11 rounded-2xl bg-pink-100 border-2 border-pink-200 flex items-center justify-center text-xl shadow-sm shrink-0">📊</span>
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-extrabold">교사 전용 숨김 모드</span>
+          <h1 class="font-cute text-xl sm:text-2xl text-[#4A2535] mt-0.5">오마모리 수요조사 실시간 현황</h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="fetchAdminSheetData()" id="btn-admin-refresh"
+          class="sakura-btn-secondary px-4 py-2.5 rounded-full text-xs font-extrabold flex items-center gap-1.5">
+          <span>🔄</span>
+          <span>새로고침</span>
+        </button>
+        <button type="button" onclick="downloadAdminCSV()"
+          class="sakura-btn-primary px-4 py-2.5 rounded-full text-xs font-extrabold flex items-center gap-1.5">
+          <span>📥</span>
+          <span>엑셀(CSV) 다운로드</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 반별 필터 탭 (전체, 1반 ~ 6반) -->
+    <div class="sakura-card rounded-3xl p-4 mb-5">
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="text-xs font-extrabold text-[#4A2535]">🏫 반별 필터 선택</span>
+        <span id="admin-last-updated" class="text-[11px] font-bold text-pink-500">불러오는 중...</span>
+      </div>
+      <div id="admin-class-tabs" class="flex flex-wrap gap-2">
+        <!-- JS 렌더링 -->
+      </div>
+    </div>
+
+    <!-- 요약 통계 2열 그리드: 천 도안별 필요 수량 & 인기 소원 문구 TOP -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+      <!-- 천 도안별 필요 수량 (1~7번) -->
+      <section class="sakura-card rounded-[30px] p-5">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="font-cute text-lg text-[#4A2535]">🧵 천 도안별 필요 수량</h2>
+          <span id="admin-fabric-scope-badge" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[11px] font-extrabold">전체 반</span>
+        </div>
+        <div id="admin-fabric-stats" class="space-y-2.5">
+          <!-- JS 렌더링 -->
+        </div>
+      </section>
+
+      <!-- 인기 소원 문구 순위 -->
+      <section class="sakura-card rounded-[30px] p-5">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="font-cute text-lg text-[#4A2535]">📜 인기 소원 문구 순위</h2>
+          <span id="admin-phrase-total-badge" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[11px] font-extrabold">총 0명</span>
+        </div>
+        <div id="admin-phrase-stats" class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+          <!-- JS 렌더링 -->
+        </div>
+      </section>
+    </div>
+
+    <!-- 학생별 제출 명단 테이블 -->
+    <section class="sakura-card rounded-[30px] p-5">
+      <div class="flex items-center justify-between mb-3.5">
+        <h2 class="font-cute text-lg text-[#4A2535]">📋 학생별 제출 명단 (반·번호순)</h2>
+        <span id="admin-list-count" class="text-xs font-extrabold text-pink-600">0명</span>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-pink-100">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-pink-50 text-[#4A2535] border-b border-pink-200 font-extrabold">
+              <th class="py-3 px-3 whitespace-nowrap">반</th>
+              <th class="py-3 px-3 whitespace-nowrap">번호</th>
+              <th class="py-3 px-3 whitespace-nowrap">이름</th>
+              <th class="py-3 px-3 whitespace-nowrap">선택한 천 도안</th>
+              <th class="py-3 px-3 whitespace-nowrap">소원 문구</th>
+              <th class="py-3 px-3 whitespace-nowrap">제출일시</th>
+            </tr>
+          </thead>
+          <tbody id="admin-student-tbody" class="divide-y divide-pink-100 bg-white">
+            <!-- JS 렌더링 -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- 교사 전용 화면 전환 플로팅 버튼 (?admin=1234 접속 시에만 활성화) -->
+  <button type="button" id="admin-mode-toggle-btn" onclick="toggleAdminAndStudentView()"
+    class="hidden fixed top-3 right-3 z-40 px-3.5 py-2 rounded-full bg-[#4A2535] text-white text-xs font-extrabold shadow-lg border-2 border-pink-300 hover:bg-pink-700 transition active:scale-95">
+    학생 화면 미리보기
+  </button>
+
+  <!-- ==================== 모달 1: 천 도안 원본 크게 보기 ==================== -->
+  <div id="image-zoom-modal" class="fixed inset-0 z-50 hidden bg-pink-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeImageZoomModal()">
+    <div class="sakura-card rounded-[32px] max-w-sm w-full overflow-hidden" onclick="event.stopPropagation()">
+      <div class="p-4 border-b border-pink-100 flex items-center justify-between bg-pink-50/70">
+        <h4 id="zoom-modal-title" class="font-cute text-lg text-[#4A2535]">도안 상세보기</h4>
+        <button type="button" onclick="closeImageZoomModal()" class="w-8 h-8 rounded-full bg-white border border-pink-200 text-pink-700 font-extrabold flex items-center justify-center">✕</button>
+      </div>
+      <div class="bg-pink-50/40 p-4 flex items-center justify-center min-h-[240px]">
+        <img id="zoom-modal-img" src="" alt="원본 천 도안 확대" class="w-full max-h-[52vh] object-contain rounded-2xl shadow hidden">
+        <div id="zoom-modal-empty" class="hidden text-center py-8 px-4">
+          <p class="text-3xl mb-2">🌸</p>
+          <p id="zoom-modal-empty-title" class="text-sm font-extrabold text-[#4A2535]">도안 이미지 준비중</p>
+          <p class="text-xs text-pink-800/70 mt-1">배포 폴더에 원본 사진 파일이 위치하면 크게 볼 수 있어요.</p>
+        </div>
+      </div>
+      <div class="p-4 bg-white space-y-3">
+        <p id="zoom-modal-desc" class="text-xs text-pink-900/75 font-bold text-center"></p>
+        <button type="button" id="zoom-modal-select-btn" class="sakura-btn-primary w-full py-3 rounded-full text-sm font-extrabold">
+          이 천 도안 선택하기 🌸
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 2: 커스텀 알림/확인 다이얼로그 ==================== -->
+  <div id="custom-dialog" class="fixed inset-0 z-50 hidden bg-pink-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="sakura-card rounded-[30px] max-w-xs w-full p-6 text-center">
+      <div id="dlg-icon" class="w-12 h-12 rounded-full bg-pink-100 text-pink-600 mx-auto flex items-center justify-center text-xl font-extrabold mb-3">🌸</div>
+      <h4 id="dlg-title" class="font-cute text-lg text-[#4A2535] mb-1">안내</h4>
+      <p id="dlg-msg" class="text-xs sm:text-sm text-pink-900/75 mb-5 leading-relaxed"></p>
+      <div id="dlg-btns" class="flex gap-2">
+        <button type="button" onclick="closeCustomDialog()" class="sakura-btn-primary w-full py-2.5 rounded-full text-xs font-extrabold">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 메인 UI 로직 스크립트 ==================== -->
+  <script>
+    // ★ 선생님 구글 스프레드시트 Apps Script 웹 앱 URL
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzKq1w57qWAcw7_2xoC0dF8tEu2GqJH6FYz3kdh8tyqPPKI6jTbWNQk36uEEUhsQcdg1g/exec";
+
+    // 1. 천 도안 7종 데이터 (폴더 내 1.jpg~7.png 확장자 자동 탐색 지원)
+    const FABRICS = [
+      {
+        id: 'f1',
+        num: '1',
+        name: '벚꽃 빨강',
+        desc: '선명한 다홍빛 바탕에 금테 벚꽃이 수놓아진 도안',
+        candidates: ['1.jpg', '1.png', '1.jpeg']
+      },
+      {
+        id: 'f2',
+        num: '2',
+        name: '벚꽃 핑크',
+        desc: '은은한 연분홍 바탕에 금빛 테두리 벚꽃 도안',
+        candidates: ['2.jpg', '2.png', '2.jpeg']
+      },
+      {
+        id: 'f3',
+        num: '3',
+        name: '벚꽃 보라',
+        desc: '부드러운 연보라와 아이보리 빛깔의 우아한 벚꽃 도안',
+        candidates: ['3.jpg', '3.png', '3.jpeg']
+      },
+      {
+        id: 'f4',
+        num: '4',
+        name: '벚꽃 파랑',
+        desc: '청량한 민트·남색 바탕에 벚꽃과 금빛 꽃잎이 조화로운 도안',
+        candidates: ['4.jpg', '4.png', '4.jpeg']
+      },
+      {
+        id: 'f5',
+        num: '5',
+        name: '남색 금박 학과 물결 세트',
+        desc: '짙은 남색 바탕에 금박 학과 유려한 물결 무늬 도안',
+        candidates: ['5.png', '5.jpg', '5.jpeg']
+      },
+      {
+        id: 'f6',
+        num: '6',
+        name: '먹색 금박 전통문양 세트',
+        desc: '차분한 먹색 바탕에 금박 원형 대나무·기하학 전통 문양',
+        candidates: ['6.png', '6.jpg', '6.jpeg']
+      },
+      {
+        id: 'f7',
+        num: '7',
+        name: '푸른 파도와 꽃문양 세트',
+        desc: '시원한 청색 파도와 화려한 전통 꽃이 어우러진 도안',
+        candidates: ['7.png', '7.jpg', '7.jpeg']
+      }
+    ];
+
+    const candidateIndexMap = {}; // 각 도안별로 시도 중인 후보 확장자 인덱스
+    const brokenAllCandidatesMap = {};
+
+    function getFabricImgUrl(fabricId) {
+      if (brokenAllCandidatesMap[fabricId]) return '';
+      const f = FABRICS.find(item => item.id === fabricId);
+      if (!f || !f.candidates) return '';
+      const idx = candidateIndexMap[fabricId] || 0;
+      return f.candidates[idx] || '';
+    }
+
+    function onFabricImgFail(fabricId) {
+      const f = FABRICS.find(item => item.id === fabricId);
+      if (!f) return;
+      const nextIdx = (candidateIndexMap[fabricId] || 0) + 1;
+      if (nextIdx < f.candidates.length) {
+        candidateIndexMap[fabricId] = nextIdx;
+        renderFabricCards();
+        updateLivePreview();
+      } else if (!brokenAllCandidatesMap[fabricId]) {
+        brokenAllCandidatesMap[fabricId] = true;
+        renderFabricCards();
+        updateLivePreview();
+      }
+    }
+
+    // 2. 오마모리 문구 7개 분야 · 27종 ('05 순산·아이' 제외)
+    const CATEGORIES = [
+      { id: 'all', label: '전체 (27)' },
+      { id: 'cat_01', label: '01 액막이·개운' },
+      { id: 'cat_02', label: '02 안전' },
+      { id: 'cat_03', label: '03 학업·합격' },
+      { id: 'cat_04', label: '04 인연·연애' },
+      { id: 'cat_06', label: '06 건강·장수' },
+      { id: 'cat_07', label: '07 금전·사업' },
+      { id: 'cat_08', label: '08 소원·기본' }
+    ];
+
+    const PHRASES = [
+      // 01 액막이·개운
+      { id: 'p_01_1', catId: 'cat_01', catLabel: '01 액막이·개운', jp: '厄除守', reading: 'やくよけまもり', desc: '액운과 재난을 막아 줌' },
+      { id: 'p_01_2', catId: 'cat_01', catLabel: '01 액막이·개운', jp: '厄除開運守', reading: 'やくよけかいうんまもり', desc: '액막이와 개운까지' },
+      { id: 'p_01_3', catId: 'cat_01', catLabel: '01 액막이·개운', jp: '開運守', reading: 'かいうんまもり', desc: '운이 트이게 해 줌' },
+      { id: 'p_01_4', catId: 'cat_01', catLabel: '01 액막이·개운', jp: '身代わり御守', reading: 'みがわりおまもり', desc: '재난을 나 대신 막아 줌' },
+      { id: 'p_01_5', catId: 'cat_01', catLabel: '01 액막이·개운', jp: '福守', reading: 'ふくまもり', desc: '복을 불러들임' },
+
+      // 02 안전
+      { id: 'p_02_1', catId: 'cat_02', catLabel: '02 안전', jp: '交通安全', reading: 'こうつうあんぜん', desc: '안전 운전 · 교통사고 예방' },
+      { id: 'p_02_2', catId: 'cat_02', catLabel: '02 안전', jp: '家内安全', reading: 'かないあんぜん', desc: '가족과 집안의 평안' },
+      { id: 'p_02_3', catId: 'cat_02', catLabel: '02 안전', jp: '旅行安全', reading: 'りょこうあんぜん', desc: '여행길의 무사' },
+      { id: 'p_02_4', catId: 'cat_02', catLabel: '02 안전', jp: '航空安全・海上安全', reading: 'こうくう・かいじょう', desc: '하늘길 · 바닷길의 안전' },
+
+      // 03 학업·합격
+      { id: 'p_03_1', catId: 'cat_03', catLabel: '03 학업·합격', jp: '学業守', reading: 'がくぎょうまもり', desc: '공부 전반을 지켜 줌' },
+      { id: 'p_03_2', catId: 'cat_03', catLabel: '03 학업·합격', jp: '学業成就', reading: 'がくぎょうじょうじゅ', desc: '학업의 목표를 이룸' },
+      { id: 'p_03_3', catId: 'cat_03', catLabel: '03 학업·합격', jp: '合格祈願', reading: 'ごうかくきがん', desc: '입시 · 시험 합격 기원' },
+      { id: 'p_03_4', catId: 'cat_03', catLabel: '03 학업·합격', jp: '合格成就', reading: 'ごうかくじょうじゅ', desc: '합격이 이루어지게 함' },
+      { id: 'p_03_5', catId: 'cat_03', catLabel: '03 학업·합격', jp: '就職成就', reading: 'しゅうしょくじょうじゅ', desc: '취업 성공' },
+
+      // 04 인연·연애
+      { id: 'p_04_1', catId: 'cat_04', catLabel: '04 인연·연애', jp: '縁結守', reading: 'えんむすびまもり', desc: '좋은 인연을 맺어 줌' },
+      { id: 'p_04_2', catId: 'cat_04', catLabel: '04 인연·연애', jp: '恋愛成就', reading: 'れんあいじょうじゅ', desc: '사랑이 이루어지게 함' },
+      { id: 'p_04_3', catId: 'cat_04', catLabel: '04 인연·연애', jp: '良縁祈願', reading: 'りょうえんきがん', desc: '좋은 만남을 기원' },
+
+      // 06 건강·장수
+      { id: 'p_06_1', catId: 'cat_06', catLabel: '06 건강·장수', jp: '身体健全', reading: 'しんたいけんぜん', desc: '몸의 건강' },
+      { id: 'p_06_2', catId: 'cat_06', catLabel: '06 건강·장수', jp: '心身健全', reading: 'しんしんけんぜん', desc: '몸과 마음의 건강' },
+      { id: 'p_06_3', catId: 'cat_06', catLabel: '06 건강·장수', jp: '病気平癒', reading: 'びょうきへいゆ', desc: '병이 낫기를 기원' },
+      { id: 'p_06_4', catId: 'cat_06', catLabel: '06 건강·장수', jp: '長寿守', reading: 'ちょうじゅまもり', desc: '오래도록 건강하게' },
+
+      // 07 금전·사업
+      { id: 'p_07_1', catId: 'cat_07', catLabel: '07 금전·사업', jp: '金運守', reading: 'きんうんまもり', desc: '금전운 · 재물운' },
+      { id: 'p_07_2', catId: 'cat_07', catLabel: '07 금전·사업', jp: '商売繁盛', reading: 'しょうばいはんじょう', desc: '장사 번창' },
+      { id: 'p_07_3', catId: 'cat_07', catLabel: '07 금전·사업', jp: '仕事守', reading: 'しごとまもり', desc: '일 · 사업운' },
+
+      // 08 소원·기본
+      { id: 'p_08_1', catId: 'cat_08', catLabel: '08 소원·기본', jp: '心願成就守', reading: 'しんがんじょうじゅまもり', desc: '마음속 소원이 이루어지게 함' },
+      { id: 'p_08_2', catId: 'cat_08', catLabel: '08 소원·기본', jp: '御守', reading: 'おまもり', desc: '특정 목적 없이 삶의 평안을 비는 기본형' },
+      { id: 'p_08_3', catId: 'cat_08', catLabel: '08 소원·기본', jp: '守札', reading: 'まもりふだ', desc: '몸에 지니는 종이 · 나무 부적' }
+    ];
+
+    // 3. 상태 변수
+    const STORAGE_KEY = 'omamori_sakura_student_history_v1';
+
+    let currentStep = 1;
+    let selectedClass = '';
+    let selectedFabricId = '';
+    let selectedPhraseId = '';
+    let activeCategory = 'all';
+    let phraseKeyword = '';
+    let mySubmissions = [];
+    let isSubmitting = false;
+
+    function loadLocalHistory() {
+      try {
+        const r = localStorage.getItem(STORAGE_KEY);
+        if (r) {
+          const parsed = JSON.parse(r);
+          if (Array.isArray(parsed)) mySubmissions = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveLocalHistory() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mySubmissions)); } catch (e) {}
+    }
+
+    // 4. 카드뉴스형 4단계 위자드 전환 로직
+    function goToStep(targetStep, direction = 'next') {
+      currentStep = targetStep;
+
+      for (let s = 1; s <= 4; s++) {
+        const sec = document.getElementById(`wizard-step-${s}`);
+        if (sec) {
+          sec.classList.add('hidden');
+          sec.classList.remove('animate-slide-next', 'animate-slide-prev');
+        }
+      }
+      const doneSec = document.getElementById('wizard-step-done');
+      if (doneSec) doneSec.classList.add('hidden');
+
+      const progressBox = document.getElementById('wizard-progress-box');
+      const bottomNav = document.getElementById('wizard-bottom-nav');
+      const previewBanner = document.getElementById('live-preview-banner');
+
+      if (targetStep === 5) {
+        progressBox.classList.add('hidden');
+        bottomNav.classList.add('hidden');
+        previewBanner.classList.add('hidden');
+        doneSec.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      progressBox.classList.remove('hidden');
+      bottomNav.classList.remove('hidden');
+
+      // 2단계(오마모리 천 선택하기)부터 실시간 미리보기 표시
+      if (targetStep >= 2) {
+        previewBanner.classList.remove('hidden');
+        updateLivePreview();
+      } else {
+        previewBanner.classList.add('hidden');
+      }
+
+      const activeSec = document.getElementById(`wizard-step-${targetStep}`);
+      if (activeSec) {
+        activeSec.classList.remove('hidden');
+        void activeSec.offsetWidth;
+        activeSec.classList.add(direction === 'prev' ? 'animate-slide-prev' : 'animate-slide-next');
+      }
+
+      const stepTitles = {
+        1: 'STEP 1 / 4 · 인적사항 입력',
+        2: 'STEP 2 / 4 · 천 도안 선택',
+        3: 'STEP 3 / 4 · 소원 문구 선택',
+        4: 'STEP 4 / 4 · 최종 확인 및 제출'
+      };
+      document.getElementById('step-badge-text').textContent = stepTitles[targetStep];
+      document.getElementById('step-fraction-text').textContent = `${targetStep} / 4`;
+
+      for (let i = 1; i <= 4; i++) {
+        const bar = document.getElementById(`prog-bar-${i}`);
+        if (bar) {
+          bar.className = i <= targetStep
+            ? 'h-2 rounded-full bg-pink-500 transition-all duration-300'
+            : 'h-2 rounded-full bg-pink-100 transition-all duration-300';
+        }
+      }
+
+      const prevBtn = document.getElementById('btn-prev-step');
+      const nextLabel = document.getElementById('btn-next-label');
+
+      if (targetStep === 1) {
+        prevBtn.classList.add('hidden');
+        nextLabel.textContent = '다음: 천 도안 고르기';
+      } else if (targetStep === 2) {
+        prevBtn.classList.remove('hidden');
+        nextLabel.textContent = '다음: 소원 문구 고르기';
+      } else if (targetStep === 3) {
+        prevBtn.classList.remove('hidden');
+        nextLabel.textContent = '다음: 선택 내용 확인하기';
+      } else if (targetStep === 4) {
+        prevBtn.classList.remove('hidden');
+        nextLabel.textContent = '수요조사 제출하기';
+        populateFinalReview();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handlePrevStep() {
+      if (isSubmitting) return;
+      if (currentStep > 1) {
+        goToStep(currentStep - 1, 'prev');
+      }
+    }
+
+    function handleNextStep() {
+      if (isSubmitting) return;
+      if (currentStep === 1) {
+        const numVal = parseInt(document.getElementById('input-number').value.trim(), 10);
+        const nameVal = document.getElementById('input-name').value.trim();
+        if (!selectedClass) {
+          showDialog('반을 선택해 주세요 🌸', '1반부터 6반 중 본인의 반을 먼저 눌러주세요!');
+          return;
+        }
+        if (!numVal || numVal < 1 || numVal > 45) {
+          showDialog('번호를 확인해 주세요 🌸', '1번부터 45번 사이의 번호를 입력해 주세요!');
+          return;
+        }
+        if (!nameVal) {
+          showDialog('이름을 입력해 주세요 🌸', '본인의 이름을 입력해야 다음 단계로 넘어갈 수 있어요!');
+          return;
+        }
+        goToStep(2, 'next');
+      } else if (currentStep === 2) {
+        if (!selectedFabricId) {
+          showDialog('천 도안을 골라주세요 🧵', '7가지 오마모리 천 도안 중 마음에 드는 1가지를 선택해 주세요!');
+          return;
+        }
+        goToStep(3, 'next');
+      } else if (currentStep === 3) {
+        if (!selectedPhraseId) {
+          showDialog('소원 문구를 골라주세요 📜', '27가지 소원 문구 중 부적에 넣고 싶은 1가지를 선택해 주세요!');
+          return;
+        }
+        goToStep(4, 'next');
+      } else if (currentStep === 4) {
+        submitSurvey();
+      }
+    }
+
+    function resetWizardToStart() {
+      goToStep(1, 'prev');
+    }
+
+    // 5. 실시간 오마모리 미리보기 업데이트
+    function updateLivePreview() {
+      const numVal = document.getElementById('input-number').value.trim();
+      const nameVal = document.getElementById('input-name').value.trim();
+      const studentTag = document.getElementById('preview-student-tag');
+      if (studentTag && selectedClass && numVal && nameVal) {
+        studentTag.textContent = `${selectedClass}반 ${numVal}번 ${nameVal}`;
+      }
+
+      const pouchImg = document.getElementById('preview-pouch-img');
+      const fabricLabel = document.getElementById('preview-fabric-label');
+      const fabricObj = FABRICS.find(f => f.id === selectedFabricId);
+
+      if (fabricObj) {
+        fabricLabel.textContent = `천: ${fabricObj.num}. ${fabricObj.name}`;
+        const url = getFabricImgUrl(fabricObj.id);
+        if (url) {
+          pouchImg.src = url;
+          pouchImg.classList.remove('hidden');
+        } else {
+          pouchImg.classList.add('hidden');
+        }
+      } else {
+        fabricLabel.textContent = '천 도안: 아래에서 선택해 주세요';
+        pouchImg.classList.add('hidden');
+      }
+
+      const pouchKanji = document.getElementById('preview-pouch-kanji');
+      const phraseLabel = document.getElementById('preview-phrase-label');
+      const phraseObj = PHRASES.find(p => p.id === selectedPhraseId);
+
+      if (phraseObj) {
+        pouchKanji.textContent = phraseObj.jp.split('・')[0];
+        phraseLabel.textContent = `문구: ${phraseObj.jp} (${phraseObj.desc})`;
+      } else {
+        pouchKanji.textContent = '御守';
+        phraseLabel.textContent = '소원 문구: 다음 단계에서 선택해요';
+      }
+    }
+
+    // 6. 4단계 최종 확인 데이터 채우기
+    function populateFinalReview() {
+      const numVal = document.getElementById('input-number').value.trim();
+      const nameVal = document.getElementById('input-name').value.trim();
+      document.getElementById('final-student-text').textContent = `${selectedClass}반 ${numVal}번 ${nameVal}`;
+
+      const fabricObj = FABRICS.find(f => f.id === selectedFabricId);
+      const largeImg = document.getElementById('final-pouch-large-img');
+      const largeKanji = document.getElementById('final-pouch-large-kanji');
+
+      if (fabricObj) {
+        document.getElementById('final-fabric-name').textContent = `${fabricObj.num}. ${fabricObj.name}`;
+        document.getElementById('final-fabric-desc').textContent = fabricObj.desc;
+        const url = getFabricImgUrl(fabricObj.id);
+        const fImg = document.getElementById('final-fabric-img');
+        const fEmpty = document.getElementById('final-fabric-empty');
+        if (url) {
+          fImg.src = url;
+          fImg.classList.remove('hidden');
+          fEmpty.classList.add('hidden');
+          if (largeImg) {
+            largeImg.src = url;
+            largeImg.classList.remove('hidden');
+          }
+        } else {
+          fImg.classList.add('hidden');
+          fEmpty.classList.remove('hidden');
+          if (largeImg) largeImg.classList.add('hidden');
+        }
+      }
+
+      const phraseObj = PHRASES.find(p => p.id === selectedPhraseId);
+      if (phraseObj) {
+        document.getElementById('final-phrase-cat').textContent = phraseObj.catLabel;
+        document.getElementById('final-phrase-jp').textContent = phraseObj.jp;
+        document.getElementById('final-phrase-reading').textContent = phraseObj.reading;
+        document.getElementById('final-phrase-desc').textContent = phraseObj.desc;
+        if (largeKanji) largeKanji.textContent = phraseObj.jp.split('・')[0];
+      }
+    }
+
+    // 7. 반/천/문구 선택 핸들러
+    function selectClass(cls) {
+      selectedClass = cls;
+      document.querySelectorAll('.class-pill').forEach(btn => {
+        if (btn.dataset.class === cls) {
+          btn.className = 'class-pill py-3 rounded-2xl bg-pink-500 text-white shadow-md text-sm font-extrabold transition active:scale-95';
+        } else {
+          btn.className = 'class-pill py-3 rounded-2xl sakura-soft-box text-sm font-extrabold text-[#4A2535] transition active:scale-95';
+        }
+      });
+    }
+
+    function selectFabric(fabricId) {
+      selectedFabricId = fabricId;
+      renderFabricCards();
+      updateLivePreview();
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderCategoryPills();
+      renderPhraseList();
+    }
+
+    function selectPhrase(phraseId) {
+      selectedPhraseId = phraseId;
+      renderPhraseList();
+      updateLivePreview();
+    }
+
+    function clearPhraseSearch() {
+      const inp = document.getElementById('phrase-search-input');
+      if (inp) inp.value = '';
+      phraseKeyword = '';
+      document.getElementById('phrase-search-clear').classList.add('hidden');
+      renderPhraseList();
+    }
+
+    // 8. 카드 렌더링 함수들
+    function renderFabricCards() {
+      const grid = document.getElementById('fabric-grid');
+      if (!grid) return;
+
+      grid.innerHTML = FABRICS.map(fabric => {
+        const isSelected = selectedFabricId === fabric.id;
+        const imgUrl = getFabricImgUrl(fabric.id);
+
+        return `
+          <div onclick="selectFabric('${fabric.id}')"
+               class="selectable-card ${isSelected ? 'is-selected' : ''} rounded-3xl border-2 border-pink-100 bg-white p-2.5 cursor-pointer flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="relative aspect-square w-full rounded-2xl bg-pink-50 overflow-hidden flex items-center justify-center">
+                ${imgUrl ? `
+                  <img src="${imgUrl}"
+                       alt="${fabric.num}. ${fabric.name}"
+                       onerror="onFabricImgFail('${fabric.id}')"
+                       class="w-full h-full object-cover">
+                  <button type="button"
+                          onclick="event.stopPropagation(); openImageZoomModal('${fabric.id}')"
+                          aria-label="원본 크게 보기"
+                          class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 text-pink-600 flex items-center justify-center text-xs shadow">
+                    🔍
+                  </button>
+                ` : `
+                  <div class="w-full h-full flex flex-col items-center justify-center p-2.5 text-center bg-gradient-to-br from-pink-50 to-rose-50">
+                    <span class="text-xl mb-1">🧵</span>
+                    <p class="text-[11px] font-extrabold text-pink-700">${fabric.num}. ${fabric.name}</p>
+                    <p class="text-[9px] text-pink-400 mt-0.5">(${fabric.candidates[0]})</p>
+                  </div>
+                `}
+
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isSelected ? 'bg-pink-500 text-white' : 'bg-white/90 text-[#4A2535]'} shadow-sm">
+                  ${fabric.num}번
+                </span>
+              </div>
+
+              <div class="pt-2.5 px-1">
+                <div class="flex items-center justify-between gap-1">
+                  <h4 class="font-extrabold text-[#4A2535] text-xs sm:text-sm truncate">${fabric.num}. ${fabric.name}</h4>
+                  <span class="w-5 h-5 rounded-full shrink-0 flex items-center justify-center text-[11px] font-extrabold ${isSelected ? 'bg-pink-500 text-white' : 'bg-pink-50 text-transparent'}">
+                    ✓
+                  </span>
+                </div>
+                <p class="text-[10px] text-pink-900/60 line-clamp-1 mt-0.5">${fabric.desc}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCategoryPills() {
+      const bar = document.getElementById('category-pill-bar');
+      if (!bar) return;
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = activeCategory === cat.id;
+        return `
+          <button type="button" onclick="selectCategory('${cat.id}')"
+            class="px-3 py-1.5 rounded-full text-xs font-extrabold transition active:scale-95 ${active ? 'bg-pink-500 text-white shadow-sm' : 'bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200'}">
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPhraseList() {
+      const container = document.getElementById('phrase-list-container');
+      const countPill = document.getElementById('phrase-count-pill');
+      if (!container) return;
+
+      const kw = phraseKeyword.trim().toLowerCase();
+      const filtered = PHRASES.filter(p => {
+        const matchCat = activeCategory === 'all' || p.catId === activeCategory;
+        const matchKw = !kw ||
+          p.jp.toLowerCase().includes(kw) ||
+          p.reading.toLowerCase().includes(kw) ||
+          p.desc.toLowerCase().includes(kw) ||
+          p.catLabel.toLowerCase().includes(kw);
+        return matchCat && matchKw;
+      });
+
+      if (countPill) countPill.textContent = `${filtered.length}종`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center text-xs font-bold text-pink-400">
+            일치하는 소원 문구가 없어요. 다른 단어로 검색해 보세요 🌸
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const isSelected = selectedPhraseId === p.id;
+        return `
+          <div onclick="selectPhrase('${p.id}')"
+               class="selectable-card ${isSelected ? 'is-selected' : ''} rounded-2xl border-2 border-pink-100 bg-white p-3.5 cursor-pointer flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isSelected ? 'bg-pink-500 text-white' : 'bg-pink-50 text-pink-600'} mb-1">
+                ${p.catLabel}
+              </span>
+              <div class="flex flex-wrap items-baseline gap-1.5">
+                <span class="font-jp-round text-lg font-black text-[#4A2535]">${p.jp}</span>
+                <span class="text-xs font-bold text-pink-900/55">${p.reading}</span>
+              </div>
+              <p class="text-xs font-extrabold text-pink-600 mt-0.5">${p.desc}</p>
+            </div>
+
+            <div class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-extrabold ${isSelected ? 'bg-pink-500 text-white shadow' : 'bg-pink-50 text-transparent'}">
+              ✓
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 9. Google Apps Script (doPost) 실시간 제출 처리
+    function submitSurvey() {
+      const numVal = parseInt(document.getElementById('input-number').value.trim(), 10);
+      const docId = `class_${selectedClass}_num_${String(numVal).padStart(2, '0')}`;
+      const existing = mySubmissions.find(r => r.id === docId);
+
+      if (existing) {
+        document.getElementById('dlg-icon').textContent = '🌸';
+        document.getElementById('dlg-title').textContent = '기존 제출 내역 수정';
+        document.getElementById('dlg-msg').textContent = `${selectedClass}반 ${numVal}번(${existing.studentName})으로 제출한 기록이 있어요. 새로 고른 내용으로 덮어쓸까요?`;
+        document.getElementById('dlg-btns').innerHTML = `
+          <button type="button" onclick="closeCustomDialog()" class="sakura-btn-secondary flex-1 py-2.5 rounded-full text-xs font-extrabold">취소</button>
+          <button type="button" onclick="executeFinalSave('${docId}', true)" class="sakura-btn-primary flex-1 py-2.5 rounded-full text-xs font-extrabold">수정하기</button>
+        `;
+        document.getElementById('custom-dialog').classList.remove('hidden');
+        return;
+      }
+
+      executeFinalSave(docId, false);
+    }
+
+    async function executeFinalSave(docId, isOverwrite) {
+      closeCustomDialog();
+      if (isSubmitting) return;
+      isSubmitting = true;
+
+      const nextBtn = document.getElementById('btn-next-step');
+      const nextLabel = document.getElementById('btn-next-label');
+      const prevBtn = document.getElementById('btn-prev-step');
+      if (nextBtn) nextBtn.disabled = true;
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextLabel) nextLabel.innerHTML = `<span class="inline-block animate-spin mr-1">⏳</span> 선생님께 전송 중...`;
+
+      const numVal = parseInt(document.getElementById('input-number').value.trim(), 10);
+      const nameVal = document.getElementById('input-name').value.trim();
+      const fabricObj = FABRICS.find(f => f.id === selectedFabricId);
+      const phraseObj = PHRASES.find(p => p.id === selectedPhraseId);
+
+      // Google Apps Script doPost 규격에 맞춘 페이로드
+      const sheetPayload = {
+        classNum: String(selectedClass),
+        studentNum: numVal,
+        studentName: nameVal,
+        fabricName: `${fabricObj.num}. ${fabricObj.name}`,
+        wishKanji: phraseObj.jp,
+        wishMeaning: phraseObj.desc
+      };
+
+      const localRecord = {
+        id: docId,
+        classNum: String(selectedClass),
+        studentNum: numVal,
+        studentName: nameVal,
+        fabricName: `${fabricObj.num}. ${fabricObj.name}`,
+        phraseJp: phraseObj.jp,
+        phraseDesc: phraseObj.desc,
+        updatedAt: new Date().toISOString()
+      };
+
+      try {
+        await fetch(SHEET_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(sheetPayload)
+        });
+      } catch (err) {
+        console.warn('Google Sheets 전송 중 경고:', err);
+      }
+
+      // 본인 기기 수정 확인용 로컬 기록 저장
+      const idx = mySubmissions.findIndex(r => r.id === docId);
+      if (idx > -1) mySubmissions[idx] = localRecord;
+      else mySubmissions.push(localRecord);
+      saveLocalHistory();
+
+      isSubmitting = false;
+      if (nextBtn) nextBtn.disabled = false;
+      if (prevBtn) prevBtn.disabled = false;
+
+      document.getElementById('done-subtitle').textContent = isOverwrite
+        ? '새로운 선택으로 수정되어 선생님께 안전하게 전달되었어요! ✨'
+        : '소중한 선택이 선생님께 안전하게 전달되었어요! ✨';
+      document.getElementById('done-student').textContent = `${selectedClass}반 ${numVal}번 ${nameVal}`;
+      document.getElementById('done-fabric').textContent = `${fabricObj.num}. ${fabricObj.name}`;
+      document.getElementById('done-phrase').textContent = `${phraseObj.jp} (${phraseObj.desc})`;
+
+      goToStep(5, 'next');
+    }
+
+    // 10. 이미지 크게 보기 모달 & 커스텀 다이얼로그
+    function openImageZoomModal(fabricId) {
+      const fabric = FABRICS.find(f => f.id === fabricId);
+      if (!fabric) return;
+      const url = getFabricImgUrl(fabric.id);
+      const imgEl = document.getElementById('zoom-modal-img');
+      const emptyEl = document.getElementById('zoom-modal-empty');
+      const emptyTitle = document.getElementById('zoom-modal-empty-title');
+
+      document.getElementById('zoom-modal-title').textContent = `${fabric.num}. ${fabric.name}`;
+      document.getElementById('zoom-modal-desc').textContent = fabric.desc;
+
+      if (url) {
+        imgEl.src = url;
+        imgEl.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        if (emptyTitle) emptyTitle.textContent = `${fabric.num}. ${fabric.name} (${fabric.candidates[0]})`;
+      }
+
+      document.getElementById('zoom-modal-select-btn').onclick = () => {
+        selectFabric(fabric.id);
+        closeImageZoomModal();
+      };
+      document.getElementById('image-zoom-modal').classList.remove('hidden');
+    }
+
+    function closeImageZoomModal() {
+      document.getElementById('image-zoom-modal').classList.add('hidden');
+    }
+
+    function showDialog(title, msg) {
+      document.getElementById('dlg-icon').textContent = '🌸';
+      document.getElementById('dlg-title').textContent = title;
+      document.getElementById('dlg-msg').textContent = msg;
+      document.getElementById('dlg-btns').innerHTML = `
+        <button type="button" onclick="closeCustomDialog()" class="sakura-btn-primary w-full py-2.5 rounded-full text-xs font-extrabold">확인</button>
+      `;
+      document.getElementById('custom-dialog').classList.remove('hidden');
+    }
+
+    function closeCustomDialog() {
+      document.getElementById('custom-dialog').classList.add('hidden');
+    }
+
+    // ==================== 교사 전용 숨김 관리자 모드 (?admin=1234) ====================
+    let isAdminAuthorized = false;
+    let isViewingAdmin = false;
+    let adminRecords = [];
+    let adminSelectedClass = 'all';
+
+    function checkHiddenAdminParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('admin') === '1234';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function toggleAdminAndStudentView() {
+      if (!isAdminAuthorized) return;
+      isViewingAdmin = !isViewingAdmin;
+      const studentWrap = document.getElementById('student-wrapper');
+      const adminWrap = document.getElementById('admin-wrapper');
+      const toggleBtn = document.getElementById('admin-mode-toggle-btn');
+
+      if (isViewingAdmin) {
+        studentWrap.classList.add('hidden');
+        adminWrap.classList.remove('hidden');
+        toggleBtn.textContent = '🌸 학생 화면 미리보기';
+        fetchAdminSheetData();
+      } else {
+        adminWrap.classList.add('hidden');
+        studentWrap.classList.remove('hidden');
+        toggleBtn.textContent = '📊 관리자 화면 복귀';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function fetchAdminSheetData() {
+      if (!isAdminAuthorized) return;
+      const refreshBtn = document.getElementById('btn-admin-refresh');
+      const updatedEl = document.getElementById('admin-last-updated');
+      if (refreshBtn) refreshBtn.disabled = true;
+      if (updatedEl) updatedEl.textContent = '시트 데이터 동기화 중...';
+
+      try {
+        const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          adminRecords = data.map(row => ({
+            createdAt: String(row.createdAt || ''),
+            classNum: String(row.classNum || '').replace(/[^0-9]/g, '') || String(row.classNum || ''),
+            studentNum: Number(row.studentNum) || 0,
+            studentName: String(row.studentName || ''),
+            fabricName: String(row.fabricName || ''),
+            wishKanji: String(row.wishKanji || ''),
+            wishMeaning: String(row.wishMeaning || '')
+          })).filter(r => r.studentName || r.fabricName);
+        }
+        const nowStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        if (updatedEl) updatedEl.textContent = `최근 업데이트: ${nowStr}`;
+      } catch (err) {
+        console.error('관리자 시트 조회 실패:', err);
+        if (updatedEl) updatedEl.textContent = '불러오기 실패 (Apps Script 배포 권한 확인)';
+      } finally {
+        if (refreshBtn) refreshBtn.disabled = false;
+        renderAdminDashboard();
+      }
+    }
+
+    function selectAdminClass(cls) {
+      adminSelectedClass = cls;
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      if (!isAdminAuthorized) return;
+
+      // 1. 반별 탭 렌더링
+      const tabsEl = document.getElementById('admin-class-tabs');
+      const classes = ['all', '1', '2', '3', '4', '5', '6'];
+      if (tabsEl) {
+        tabsEl.innerHTML = classes.map(cls => {
+          const count = cls === 'all'
+            ? adminRecords.length
+            : adminRecords.filter(r => r.classNum === cls).length;
+          const active = adminSelectedClass === cls;
+          const label = cls === 'all' ? `전체 (${count}명)` : `${cls}반 (${count}명)`;
+          return `
+            <button type="button" onclick="selectAdminClass('${cls}')"
+              class="px-3.5 py-2 rounded-full text-xs font-extrabold transition ${active ? 'bg-pink-500 text-white shadow' : 'bg-pink-50 text-pink-800 border border-pink-200 hover:bg-pink-100'}">
+              ${label}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // 필터링 및 반·번호순 정렬
+      const filtered = adminRecords
+        .filter(r => adminSelectedClass === 'all' || r.classNum === adminSelectedClass)
+        .sort((a, b) => {
+          const cDiff = (Number(a.classNum) || 99) - (Number(b.classNum) || 99);
+          if (cDiff !== 0) return cDiff;
+          return a.studentNum - b.studentNum;
+        });
+
+      const scopeText = adminSelectedClass === 'all' ? '전체 반' : `${adminSelectedClass}반`;
+      document.getElementById('admin-fabric-scope-badge').textContent = scopeText;
+      document.getElementById('admin-phrase-total-badge').textContent = `총 ${filtered.length}명`;
+      document.getElementById('admin-list-count').textContent = `${filtered.length}명`;
+
+      // 2. 천 도안별 필요 수량 (1~7번)
+      const fabricStatsEl = document.getElementById('admin-fabric-stats');
+      const totalCount = filtered.length || 1;
+      if (fabricStatsEl) {
+        fabricStatsEl.innerHTML = FABRICS.map(f => {
+          const fullLabel = `${f.num}. ${f.name}`;
+          const cnt = filtered.filter(r => r.fabricName === fullLabel || r.fabricName.startsWith(`${f.num}.`)).length;
+          const pct = filtered.length > 0 ? Math.round((cnt / totalCount) * 100) : 0;
+          return `
+            <div class="bg-pink-50/70 border border-pink-100 rounded-2xl p-2.5">
+              <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                <span class="text-[#4A2535] truncate">${fullLabel}</span>
+                <span class="text-pink-600 shrink-0 ml-2">${cnt}개 (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-white overflow-hidden border border-pink-100">
+                <div class="h-full rounded-full bg-gradient-to-r from-pink-400 to-rose-500 transition-all duration-300" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. 인기 소원 문구 TOP 순위
+      const phraseStatsEl = document.getElementById('admin-phrase-stats');
+      if (phraseStatsEl) {
+        const countsMap = {};
+        filtered.forEach(r => {
+          const key = r.wishKanji || '미선택';
+          if (!countsMap[key]) {
+            countsMap[key] = { kanji: key, meaning: r.wishMeaning || '', count: 0 };
+          }
+          countsMap[key].count += 1;
+        });
+        const sortedPhrases = Object.values(countsMap).sort((a, b) => b.count - a.count);
+
+        if (sortedPhrases.length === 0) {
+          phraseStatsEl.innerHTML = `<p class="text-center text-xs text-pink-400 py-10 font-bold">아직 제출된 데이터가 없어요 🌸</p>`;
+        } else {
+          phraseStatsEl.innerHTML = sortedPhrases.map((item, idx) => `
+            <div class="flex items-center justify-between bg-pink-50/60 border border-pink-100 rounded-2xl px-3.5 py-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-6 h-6 rounded-full ${idx < 3 ? 'bg-pink-500 text-white' : 'bg-white text-pink-700 border border-pink-200'} text-[11px] font-extrabold flex items-center justify-center shrink-0">
+                  ${idx + 1}
+                </span>
+                <div class="min-w-0">
+                  <span class="font-jp-round font-black text-sm text-[#4A2535]">${item.kanji}</span>
+                  <span class="text-[11px] font-bold text-pink-700/75 ml-1.5">${item.meaning}</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-pink-200 text-pink-600 text-xs font-extrabold shrink-0 ml-2">
+                ${item.count}명
+              </span>
+            </div>
+          `).join('');
+        }
+      }
+
+      // 4. 학생별 제출 명단 테이블
+      const tbodyEl = document.getElementById('admin-student-tbody');
+      if (tbodyEl) {
+        if (filtered.length === 0) {
+          tbodyEl.innerHTML = `
+            <tr>
+              <td colspan="6" class="py-10 text-center text-xs font-bold text-pink-400">
+                해당 조건의 제출 내역이 없습니다.
+              </td>
+            </tr>
+          `;
+        } else {
+          tbodyEl.innerHTML = filtered.map(r => `
+            <tr class="hover:bg-pink-50/40 transition">
+              <td class="py-2.5 px-3 font-extrabold text-[#4A2535] whitespace-nowrap">${r.classNum}반</td>
+              <td class="py-2.5 px-3 font-bold text-[#4A2535] whitespace-nowrap">${r.studentNum}번</td>
+              <td class="py-2.5 px-3 font-extrabold text-[#4A2535] whitespace-nowrap">${r.studentName}</td>
+              <td class="py-2.5 px-3 font-bold text-pink-700 whitespace-nowrap">${r.fabricName}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <span class="font-jp-round font-black text-[#4A2535]">${r.wishKanji}</span>
+                <span class="text-[11px] text-pink-900/60 ml-1">(${r.wishMeaning})</span>
+              </td>
+              <td class="py-2.5 px-3 text-[11px] text-pink-900/50 whitespace-nowrap">${r.createdAt}</td>
+            </tr>
+          `).join('');
+        }
+      }
+    }
+
+    function downloadAdminCSV() {
+      if (!isAdminAuthorized) return;
+      const filtered = adminRecords
+        .filter(r => adminSelectedClass === 'all' || r.classNum === adminSelectedClass)
+        .sort((a, b) => {
+          const cDiff = (Number(a.classNum) || 99) - (Number(b.classNum) || 99);
+          if (cDiff !== 0) return cDiff;
+          return a.studentNum - b.studentNum;
+        });
+
+      if (filtered.length === 0) {
+        showDialog('다운로드 안내 🌸', '내보낼 제출 데이터가 아직 없습니다.');
+        return;
+      }
+
+      const headers = ['반', '번호', '이름', '천 도안', '소원 문구(한자)', '소원 문구(뜻)', '제출일시'];
+      const rows = filtered.map(r => [
+        `${r.classNum}반`,
+        r.studentNum,
+        r.studentName,
+        r.fabricName,
+        r.wishKanji,
+        r.wishMeaning,
+        r.createdAt
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const scopeName = adminSelectedClass === 'all' ? '전체반' : `${adminSelectedClass}반`;
+      a.href = url;
+      a.download = `오마모리_수요조사_${scopeName}_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // 11. 초기화
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLocalHistory();
+      renderFabricCards();
+      renderCategoryPills();
+      renderPhraseList();
+      goToStep(1, 'next');
+
+      // 숨김 관리자 주소(?admin=1234) 확인
+      if (checkHiddenAdminParam()) {
+        isAdminAuthorized = true;
+        isViewingAdmin = true;
+        document.getElementById('student-wrapper').classList.add('hidden');
+        document.getElementById('admin-wrapper').classList.remove('hidden');
+        const toggleBtn = document.getElementById('admin-mode-toggle-btn');
+        if (toggleBtn) {
+          toggleBtn.classList.remove('hidden');
+          toggleBtn.textContent = '🌸 학생 화면 미리보기';
+        }
+        fetchAdminSheetData();
+      }
+
+      const pSearch = document.getElementById('phrase-search-input');
+      const pClear = document.getElementById('phrase-search-clear');
+      if (pSearch) {
+        pSearch.addEventListener('input', e => {
+          phraseKeyword = e.target.value;
+          if (phraseKeyword.trim()) pClear.classList.remove('hidden');
+          else pClear.classList.add('hidden');
+          renderPhraseList();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
